@@ -29,7 +29,8 @@ const win = await safari.getWindow(target.windowId);
 ```
 - If no Safari window exists: `bash` → `open -a Safari "https://app.videoexpress.ai/"`, wait a few seconds, then re-list. (Verified.) `cua.getApp(...)` launches a stopped app; on a running Safari with no window, reopening the URL is the reliable route.
 - Safari may list an extra small on-screen window titled **"Window"** (with a `WindowSharingSessionButton`) beside the real one. Ignore it; select the window whose title contains **Video Express**.
-- Do not activate the app just to read it. Window-directed `invoke`, `click(id)`, `setValue` and keyboard calls worked without an explicit `app.activate()`. `app.activate()` is a foreground change: say so to the user if you need it (e.g. after `FOREGROUND_REQUIRED` / `WINDOW_OBSCURED`), then re-observe before retrying.
+- Do not activate the app just to read it. Window-directed `invoke`, `click(id)`, `setValue` and keyboard calls worked without an explicit `app.activate()`.
+- **Frontmost matters for clicks (verified 2026-12-27, second probe).** While another app was frontmost, `win.click(id)` and `win.click([x,y], {relative:true})` on the "Create Video From Prompt" card arrow returned `dispatched: true` twice but the dialog did not open. After `safari.activate()` (a foreground change: tell the user first), the same element click opened the dialog and the UI then accepted clicks, typing and `invoke` without further activation. So: if a click/invoke is dispatched but the screenshot shows no change, `safari.activate()` once, re-read, retry that one action.
 
 ## Read the page
 
@@ -107,11 +108,22 @@ Safari's own panels belong to the browser, not to VideoExpress. On this machine 
 - **"Create Video From Prompt" dialog** (opened via the card's arrow button): two text areas, `AXTextArea "Image Prompt"` and `AXTextArea "Video and Audio Prompt"` (with outer placeholders); aspect buttons labelled "Landscape 16:9" / "Vertical 9:16" inside the dialog (plus unlabeled `Landscape\n16:9` / `Vertical\n9:16` buttons on the canvas behind it — use the in-dialog ones or read the screenshot); `AXPopUpButton "Image Type: Human"`; checkboxes **Use Creative mode** (0), **Automatically enhance my image prompt** (1), **Use Consistent Character** (0), **Lipsync HD Video** (0), **Narration Video   (Choose my Audio)** (0), **Share this in the public gallery** (1), **Advanced Mode** (0); buttons **Use from Library**, **Enhance Prompt**, **Create Image**, **Consistent Character** (disabled), **Create Video** (disabled until an image exists), and **Close** at the bottom. The dialog has a small unlabeled glyph button near the aspect buttons as well; the labelled **Close** button worked to dismiss the dialog.
 - All probe entries were cleared or restored afterwards; no image or video was generated.
 
+## Verified app controls — image generation (2026-12-27, second probe)
+
+One Realistic image was generated end to end through Computer Use, then saved.
+
+- **Image Type (native select):** `win.click(id)` on `AXPopUpButton = "Image Type: Human"` opened the menu; the accessibility tree then listed `AXMenuItem`s `"Image Type: Human"`, `"…: 2D"`, `"…: 3D"`, `"…: Photorealistic (Cinematic)"`, `"…: Other"` (they advertise only `["Cancel"]`). `win.invoke(id)` on the Photorealistic item selected it — the popup then read `= "Image Type: Photorealistic (Cinematic)"`. Keyboard fallback (not needed): arrow keys + Return.
+- **Ratio:** clicking the in-dialog `AXButton "Vertical 9:16"` made it the purple highlighted button (screenshot check; the tree does not mark the selected one).
+- **Typing the prompt:** click the `AXTextArea "Image Prompt"`, `safari.typeText(prompt)`, then re-read its `= "…"` value. **Typing re-ticked "Automatically enhance my image prompt" 0 → 1** — untick it again (`win.click` on the checkbox) and read it back **before** Create Image. Leave the other checkboxes as read.
+- **Create Image:** `win.click` on the `AXButton "Create Image"` showed a loading tile in the dialog and a generation ID as `AXStaticText` at the bottom-left (e.g. `6581d479-cffc-4de5-88b3-0e309a7eec2d`). The result appeared about 25–35 s after the click.
+- **Result shown:** in this run **one** vertical image came back (the upstream playbook expects two in a carousel; no carousel arrows were visible here — watch for either). The tree then exposed `AXButton … help="Zoom Image"` and `AXButton … help="Save Image"`, and **Create Video** became enabled. Framing and prompt were followed.
+- **Save Image:** `win.invoke(id)` on the `help="Save Image"` button → ~4 s spinner → toast `Your image has been saved in your Media Library in the category "My AI Images".` (read from the tree). This is the section-4 save; no Consistent Character disclaimer appeared because Consistent Character was not used.
+
 ## Not yet verified (probe before trusting)
 
-- Selecting a value from the **Image Type** popup, and Advanced Mode's internal controls (sliders, checkboxes) via CUA.
+- **Create Video** and video completion, the Consistent Character picker/disclaimer, Advanced Mode's internal controls (sliders, checkboxes) via CUA, choosing between multiple images in the carousel (only one result appeared in the generation probe).
 - Scrolling dialogs/timeline with `win.scroll`, and dragging clips or trim edges with `win.drag`.
-- Generating images/videos, the image carousel selection, Save Image hover controls, Consistent Character picker, Auto Align Clips, Cut/Delete menus, Save project dialog, Export.
+- Auto Align Clips, Cut/Delete menus, Save project dialog, Export, My Videos download.
 - Sampling a playing preview with screenshots to check motion/caption burn-in.
 - **Audio:** Computer Use returns still screenshots; it does not give you sound. You cannot hear a take's delivery, breaths, room tone or clipped consonants. For Mock Documentary keep the recorded clip ranges, mark audio `unverified` in the ledger, and say in the delivery that playback/audio was not verified. For standard formats use the Section 7c default trims when motion or audio cannot be judged, and label them approximate.
 

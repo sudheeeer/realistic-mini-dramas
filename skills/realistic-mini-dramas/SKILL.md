@@ -16,7 +16,7 @@ The full recipe (v1.4.0-dsh, 2026-12-27) is `../../PLAYBOOK.md` at the repositor
 - **Before your first Computer Use action, read `references/dsh-computer-use.md`** — the verified `cua_run_code` patterns for this app (window selection, accessibility tree, invoke, typing, checkboxes, screenshots) and the things Computer Use cannot do.
 - Production runs through **Computer Use (`cua_run_code`) in the user's real, signed-in browser window** (macOS Safari is the tested setup). File tools may read this repository and write `production/<slug>/PRODUCTION.md`; they must not drive VideoExpress through HTTP, APIs or injected scripts.
 - **You see pictures, not sound.** Keep the recorded clip ranges for Mock Documentary, mark audio checks `unverified` in the ledger, and say so in the delivery (Section 7c).
-- DeepSeek Harness control of the home window, Create Video From Prompt dialog, text fields, checkboxes and My Videos dialog was verified on 2026-12-27. A full drama produced through DeepSeek Harness has **not yet** been run end to end; report exactly what you verified.
+- DeepSeek Harness control was verified on 2026-12-27 for window selection, the Create Video From Prompt dialog, text fields, checkbox toggling, the Image Type select, the Vertical 9:16 button, **one full Realistic image generation and Save Image to My AI Images** (one vertical image came back, generation ID `6581d479-cffc-4de5-88b3-0e309a7eec2d`), and the My Videos dialog. **Not yet verified through DeepSeek Harness:** Create Video and video completion, timeline drag/trim, Save, Export, and a full drama end to end. Report exactly what you verified.
 
 ## Mock Documentary
 

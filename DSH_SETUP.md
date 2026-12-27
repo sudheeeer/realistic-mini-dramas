@@ -72,10 +72,11 @@ On **2026-12-27** on the live app (macOS Safari, DeepSeek Harness Computer Use):
 - the **Create Video From Prompt** dialog: both prompt text areas accept typing and `setValue`; checkboxes toggle and read back; **Share this in the public gallery** was toggled and restored; the dialog closed via its **Close** button;
 - dismissing Safari's own "Protect your account" prompt with **Not today**;
 - reopening the app in Safari from the shell.
+- Images: selecting **Photorealistic (Cinematic)** from the native Image Type select (`win.invoke` on the AXMenuItem), **Vertical 9:16**, typing an Image Prompt, **Create Image**, and **Save Image** → toast `Your image has been saved in your Media Library in the category "My AI Images".` One Realistic test image came back in ~25–35 s as a single 9:16 image (generation ID `6581d479-cffc-4de5-88b3-0e309a7eec2d`, screenshot in `production/test-one-generation/`). Two corrections learned: clicks only registered once Safari was brought to the foreground (`safari.activate()`; `win.click` alone was dispatched with no effect while another app was frontmost), and typing the prompt re-ticked **Automatically enhance my image prompt** (0 → 1), so it was unticked again before Create Image.
 
-All probe text was cleared and no image or video was generated.
+No video was generated and no project saved, exported or shared in either probe.
 
-**Not yet verified through DeepSeek Harness:** the Image Type dropdown, scrolling, dragging clips or trim edges, image generation/carousel/save, video generation, timeline/alignment/trim, project save, export, and sampling a playing preview. The app steps for those come from upstream's v1.3.0 live test. Treat first attempts with the Section 9 retry rules and the fallbacks in Section 7.
+**Not yet verified through DeepSeek Harness:** selecting among multiple image results (only one appeared in the generation test), video generation, scrolling, dragging clips or trim edges, timeline alignment/trim, project save, export, and sampling a playing preview. The app steps for those come from upstream's v1.3.0 live test. Treat first attempts with the Section 9 retry rules and the fallbacks in Section 7.
 
 ## Where things are
 

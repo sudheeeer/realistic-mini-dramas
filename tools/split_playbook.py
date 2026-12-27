@@ -26,8 +26,8 @@ def main() -> None:
     text = (ROOT / "PLAYBOOK.md").read_text(encoding="utf-8")
     if not text.rstrip().endswith("complete."):
         raise SystemExit("PLAYBOOK.md is truncated: its END OF PLAYBOOK line is missing.")
-    marks = []
-    for start in STARTS:
+    marks = [0]
+    for start in STARTS[1:]:
         idx = text.find("\n" + start)
         if idx < 0:
             raise SystemExit(f"PLAYBOOK.md: section heading not found: {start}")
@@ -39,7 +39,9 @@ def main() -> None:
     out_dir = ROOT / "playbook"
     out_dir.mkdir(exist_ok=True)
     for i, (name, _sec, number, sections) in enumerate(PARTS):
-        body = text[marks[i]:marks[i + 1]].rstrip() + "\n"
+        body = text[marks[i]:marks[i + 1]]
+        if not body.endswith("\n"):
+            body += "\n"
         header = (
             "<!-- Generated from PLAYBOOK.md by tools/split_playbook.py. Do not edit by hand. -->\n\n"
             f"# Playbook part {number} ({sections}): Realistic Mini Dramas\n\n"
