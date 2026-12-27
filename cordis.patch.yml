@@ -1,0 +1,4 @@
+- insert:
+    - id: realistic-mini-dramas
+      name: '@local/realistic-mini-dramas'
+      config: {}

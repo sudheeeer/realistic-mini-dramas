@@ -1,0 +1,33 @@
+{
+  "name": "@local/realistic-mini-dramas",
+  "version": "1.4.0-dsh",
+  "private": true,
+  "description": "Realistic mini dramas and mock documentaries in VideoExpress through DeepSeek Harness Computer Use — prompt package plus DSH skill bundle.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "PLAYBOOK.md",
+    "SYSTEM_PROMPT.md",
+    "PROMPT_COMPACT.md",
+    "DSH_SETUP.md",
+    "AGENTS.md",
+    "skills",
+    "examples",
+    "playbook",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

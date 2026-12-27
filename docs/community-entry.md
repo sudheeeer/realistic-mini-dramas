@@ -1,0 +1,43 @@
+# Realistic Mini Dramas Workflow — DeepSeek Harness edition
+
+**Slug:** `realistic-mini-dramas-workflow`
+**Upstream creator:** @videoexpress · **DSH adaptation:** [@sudheeeer](https://github.com/sudheeeer)
+**Version:** 1.4.0-dsh · 2026-12-27
+**Tools:** VideoExpress (https://app.videoexpress.ai/) · DeepSeek Harness Computer Use (`cua_run_code`) in the user's signed-in Safari window (macOS tested) · file tools for the production record
+**Tags:** mini drama, mock documentary, mockumentary, short drama, TikTok, Instagram Reels, YouTube Shorts, 9:16, vertical video, AI video, realistic, 3D, 2D, anime, consistent character, DeepSeek Harness, Computer Use
+**Thumbnail:** `assets/thumbnail/thumbnail-1200x630.png` (animated: `thumbnail-animated.gif` / `.mp4`)
+
+## Short description
+
+Give DeepSeek Harness a topic and a style. It writes the script, builds consistent characters, generates every shot in VideoExpress through Computer Use in the browser you're already signed in to, cuts out the dead air in the timeline, and exports a mini drama ready for TikTok, Reels and Shorts. One short paste, one answer. The full playbook loads from GitHub or the installed bundle. No audits, no approval stops, and a short checkpoint every few shots plus a ledger file so a stopped session can resume.
+
+## What you get
+
+- By default, a finished **9:16 vertical mini drama** (default ~45 s, 15–90 s on request), exported as **FullHD 1080×1920 mp4**
+- **Realistic, Mock Documentary, 3D, 2D or any style** (anime, claymation, comic…)
+- A **hook in the first second**, escalating beats, a twist and a payoff
+- **Consistent characters** across every shot
+- **Standard pacing:** short 4–5 s generations trimmed to ~2.5–3.5 s, with no pauses, gaps or frozen holds between shots
+- An optional **Mock Documentary** interview format (45 s default): slow, real-feeling speakers, listening pauses, minimal cuts, text slides
+- A production record + ledger at `production/<slug>/PRODUCTION.md` so any session can resume
+
+## How to run it in DeepSeek Harness
+
+1. **Easiest:** install this repo as a DSH skill bundle (Plugins → Add plugin → this folder, or ask DSH with `plugin_manager` to install the local bundle), then start a chat with a Mini Drama Producer prompt.
+2. **No install:** open this repo as the workspace (its `AGENTS.md` loads automatically) and paste `SYSTEM_PROMPT.md`.
+3. **Paste only:** paste `SYSTEM_PROMPT.md`; the agent reads `PLAYBOOK.md` from GitHub.
+
+You need DeepSeek Harness with Computer Use, Screen Recording + Accessibility permissions, and Safari signed in to VideoExpress. Details: [DSH_SETUP.md](../DSH_SETUP.md).
+
+## What changed from the ChatGPT/Claude edition
+
+- Browser control is **Computer Use** in the user's real browser window, not a built-in/cloud browser tool. The repo carries a verified click-and-type reference for DSH (`skills/realistic-mini-dramas/references/dsh-computer-use.md`).
+- The ChatGPT "Full access" note and Claude/Codex instructions are gone; this edition is for DeepSeek Harness.
+- The "project source" memory is a real file: `production/<slug>/PRODUCTION.md`.
+- Computer Use gives pictures, not sound — Mock Documentary audio checks are explicitly marked unverified; standard formats keep the default trims and report them as approximate.
+
+## Links
+
+- Repository: https://github.com/sudheeeer/realistic-mini-dramas
+- Full playbook: https://raw.githubusercontent.com/sudheeeer/realistic-mini-dramas/main/PLAYBOOK.md
+- Upstream: https://github.com/ai-playbooks/realistic-mini-dramas

@@ -1,0 +1,4 @@
+# Local production records, ledgers and any downloaded stills/clips
+production/
+.DS_Store
+node_modules/
