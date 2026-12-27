@@ -8,6 +8,8 @@ This is one part of the full playbook. All four parts together equal PLAYBOOK.md
 
 ## 3. STYLE SETTINGS (pick ONE row and use it for every shot)
 
+Run this section only after the user has approved the story at the gate (Section 2c).
+
 | User's style | "Image Type" dropdown | "Use Creative mode" | Style tag (put at the start of every image prompt AND every video prompt) |
 |---|---|---|---|
 | **Mock Documentary** | Photorealistic (Cinematic) | **OFF** | `Photorealistic observational documentary, available light, natural skin texture, eye-level handheld digital camera, 35 mm perspective, vertical 9:16, Indian setting, Indian people and Indian locations.` |
@@ -25,6 +27,8 @@ For a landscape Mock Documentary replace “vertical 9:16” in the tag with “
 Set **Image Type** FIRST, then tick **Use Creative mode**: ticking it greys out the dropdown. If Creative mode is already ticked, untick it, set Image Type, then tick it again. Image Type resets to **Human** when the dialog reopens, so read the shown value every time.
 
 ## 4. CONSISTENT CHARACTERS (once per character, before the shots)
+
+**Generate no portrait until the story is approved at the gate (Section 2c).**
 
 Do this for each named character, up to 3, using the same style row from Section 3.
 

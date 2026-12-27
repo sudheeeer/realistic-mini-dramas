@@ -8,6 +8,8 @@ This is one part of the full playbook. All four parts together equal PLAYBOOK.md
 
 ## 5. GENERATE EVERY SHOT (S01 → S[N], in order)
 
+**Generate nothing here until the story is approved at the gate (Section 2c).**
+
 **Ledger:** update the progress ledger (Section 2d) after each accepted generation (`S07 → generation ID, submitted`), and post a checkpoint in chat at least every five shots and after the last shot.
 
 The dialog **remembers the previous shot's values and can reset checkboxes**, so set every field every time. Leave **Use from Library** and the **Multi-Shot** toggle alone.
@@ -73,9 +75,9 @@ Show the character already in motion or mid-emotion. No neutral standing poses.
 
 **Framing and wardrobe:** in an extreme close-up, close-up or over-the-shoulder shot, use an upper-body version of the Character Bible line (name, age, face, hair, skin, top, accessories and signature detail only; no trousers, skirt, shoes or boots) and add `Framed from mid-chest up, legs and feet out of frame.` right after the character lines. The full line, outfit included, goes only in medium, medium-wide and wide shots. In the live test (2026-12-18) a close-up prompt that named trousers and boots came out full-body.
 
-**DSH live check (v1.5.1-dsh, Chrome, 2026-12-27):** the framing sentence is a request, not a guarantee — a prompt containing `Framed from mid-chest up, legs and feet out of frame.` came back as a three-quarter still (head to about knees). Check the returned still; if a strict close-up is needed, regenerate once within the attempt limit, with the framing words earlier and no lower-body clothing named.
+**DSH live check (v1.6.0-dsh, Chrome, 2026-12-27):** the framing sentence is a request, not a guarantee — a prompt containing `Framed from mid-chest up, legs and feet out of frame.` came back as a three-quarter still (head to about knees). Check the returned still; if a strict close-up is needed, regenerate once within the attempt limit, with the framing words earlier and no lower-body clothing named.
 
-**Camera words are requests too (DSH live check, v1.5.1-dsh):** a Video and Audio Prompt that said `Locked camera.` still produced a gentle push-in from medium to close-up over a 4 s clip. The movement was smooth and usable, so judge the clip by its frames and retry only if it breaks the shot. Do not assume a camera word was obeyed.
+**Camera words are requests too (DSH live check, v1.6.0-dsh):** a Video and Audio Prompt that said `Locked camera.` still produced a gentle push-in from medium to close-up over a 4 s clip. The movement was smooth and usable, so judge the clip by its frames and retry only if it breaks the shot. Do not assume a camera word was obeyed.
 
 #### Video prompt = what happens in the clip
 ```

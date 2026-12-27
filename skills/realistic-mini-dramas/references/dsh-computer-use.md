@@ -2,6 +2,8 @@
 
 Written from live runs on macOS on 2026-12-27: the Safari control probe (v1.4.0-dsh), the Chrome control probe (v1.5.0-dsh) and the **Chrome generation test (v1.5.1-dsh, the browser for this edition)** — one Indian-set still generated, saved and turned into a 4 s video, then downloaded and frame-checked. Use Chrome — do not switch to Safari. Everything below is behaviour that was actually seen; anything not yet run is marked **not yet verified**.
 
+**Story approval first:** do not open the generation dialog or use any generating control described here until the user has explicitly approved the story at the Story Approval Gate (PLAYBOOK Section 2c). These patterns are for the approved-production phase.
+
 **One rule: re-read before and after every action.** Element ids come from the latest successful accessibility read. They go stale after every click, toggle, navigation or DOM update.
 
 ## 1. Find the Chrome window

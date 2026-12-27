@@ -1,5 +1,5 @@
 /**
- * Host half of the realistic-mini-dramas bundle (DeepSeek Harness edition, v1.5.1-dsh).
+ * Host half of the realistic-mini-dramas bundle (DeepSeek Harness edition, v1.6.0-dsh).
  *
  * Registers one skill — the VideoExpress mini drama workflow — and a short
  * system-prompt section that tells the agent when to load it.
@@ -21,13 +21,13 @@ const SKILL_FILE = path.join(SKILL_DIR, 'SKILL.md')
 const PLAYBOOK_FILE = path.join(PKG_DIR, 'PLAYBOOK.md')
 const FALLBACK_NAME = 'realistic-mini-dramas'
 const FALLBACK_DESCRIPTION =
-  'Produce a fast-paced, Indian-set vertical 9:16 mini drama or fictional mock documentary end to end in VideoExpress through DeepSeek Harness Computer Use in the real signed-in Google Chrome window: script, storyboard, consistent characters, shots, trimming and export.'
+  'Produce a fast-paced, Indian-set vertical 9:16 mini drama or fictional mock documentary end to end in VideoExpress through DeepSeek Harness Computer Use in the real signed-in Google Chrome window: script, storyboard shown in chat for the user’s explicit approval before any generation, consistent characters, shots, trimming and export.'
 
 const PROMPT_SECTION = `## Mini dramas in VideoExpress
 
 When the user asks for a mini drama, short drama, micro drama, mock documentary, mockumentary, Eschaton-style interview, TikTok/Reels/Shorts drama or a VideoExpress drama video, load the \`realistic-mini-dramas\` skill with the skill tool before planning anything. The skill is this bundle's copy of the realistic-mini-dramas workflow; its full playbook is \`${PLAYBOOK_FILE}\` and the skill directory is \`${SKILL_DIR}\`.
 
-Every drama is Indian-set by default — Indian cast, Indian wardrobe and Indian locations — unless the user explicitly asks for a different setting for that story; read PLAYBOOK Section 0 and check the returned pictures. Start at PLAYBOOK Section 1 (Intake) unless the user already gave a topic and style. If the request is for a mock documentary, mockumentary or Eschaton-style interview, apply the Mock Documentary rules in Section 2 even when intake was skipped. Do all VideoExpress work through Computer Use (\`cua_run_code\`) in the user's real, signed-in Google Chrome window, following \`${path.join(SKILL_DIR, 'references', 'dsh-computer-use.md')}\`. Never drive VideoExpress through HTTP requests, API calls or injected scripts. Read the playbook and write the production record and ledger to \`production/<slug>/PRODUCTION.md\` with the file tools. Computer Use gives you pictures, not sound: keep recorded ranges for Mock Documentary, mark audio checks unverified, and never claim a check you could not do. The user asked for the production; routine creative and production steps need no extra approval, and legal terms, billing changes and public sharing always need the user.`
+Every drama is Indian-set by default — Indian cast, Indian wardrobe and Indian locations — unless the user explicitly asks for a different setting for that story; read PLAYBOOK Section 0 and check the returned pictures. Start at PLAYBOOK Section 1 (Intake) unless the user already gave a topic and style. If the request is for a mock documentary, mockumentary or Eschaton-style interview, apply the Mock Documentary rules in Section 2 even when intake was skipped. Do all VideoExpress work through Computer Use (\`cua_run_code\`) in the user's real, signed-in Google Chrome window, following \`${path.join(SKILL_DIR, 'references', 'dsh-computer-use.md')}\`. Never drive VideoExpress through HTTP requests, API calls or injected scripts. Read the playbook and write the production record and ledger to \`production/<slug>/PRODUCTION.md\` with the file tools. Computer Use gives you pictures, not sound: keep recorded ranges for Mock Documentary, mark audio checks unverified, and never claim a check you could not do. Before anything is generated, follow the mandatory Story Approval Gate (PLAYBOOK Section 2c): after intake, write the script and storyboard, show the complete story in chat and stop. Do not call Create Image, Create Video or Save Image and do not generate character portraits until the user explicitly approves the story. After approval, routine creative and production steps for that approved story need no extra approval; legal terms, billing changes and public sharing always need the user.`
 
 function parseFrontmatter(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)

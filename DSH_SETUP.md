@@ -1,8 +1,8 @@
 # Using this repository in DeepSeek Harness
 
-This is the DeepSeek Harness edition (v1.5.1-dsh) of the realistic-mini-dramas prompt package. It can be used three ways — the first is recommended, the other two need no installation.
+This is the DeepSeek Harness edition (v1.6.0-dsh) of the realistic-mini-dramas prompt package. It can be used three ways — the first is recommended, the other two need no installation.
 
-Two things mark this edition out from upstream: the agent drives **Google Chrome** through DeepSeek Harness Computer Use, and **every drama is Indian-set by default** — Indian cast, Indian wardrobe and Indian locations — unless you explicitly ask for a different setting for a particular story (PLAYBOOK Section 0).
+Three things mark this edition out from upstream: the agent drives **Google Chrome** through DeepSeek Harness Computer Use; **every drama is Indian-set by default** — Indian cast, Indian wardrobe and Indian locations — unless you explicitly ask for a different setting for a particular story (PLAYBOOK Section 0); and **it shows you the complete story and waits for your explicit approval before generating anything** (Story Approval Gate, PLAYBOOK Section 2c).
 
 ## What you need
 
@@ -10,7 +10,7 @@ Two things mark this edition out from upstream: the agent drives **Google Chrome
 |---|---|
 | **DeepSeek Harness desktop** with the **Computer Use** tool (`cua_run_code`) | The agent drives the browser with CUA. `cua.getCapabilities()` shows whether the platform supports it |
 | **Screen Recording + Accessibility** for the Computer Use helper | Needed to read the browser window's accessibility tree and take screenshots. Grant them in the Computer Use permission page / macOS System Settings if DSH reports them missing |
-| **Google Chrome signed in to https://app.videoexpress.ai/** | Chrome is the browser of this edition (v1.5.1-dsh). `open -a "Google Chrome" "https://app.videoexpress.ai/"` opens it; the agent then selects the window titled "Video Express - Google Chrome" |
+| **Google Chrome signed in to https://app.videoexpress.ai/** | Chrome is the browser of this edition (v1.6.0-dsh). `open -a "Google Chrome" "https://app.videoexpress.ai/"` opens it; the agent then selects the window titled "Video Express - Google Chrome" |
 | **This repository reachable** | Installed as a skill bundle, or open as the chat's workspace, or the playbook loaded from GitHub |
 
 The agent never needs your VideoExpress password. If VideoExpress shows a login/verification page, a one-time Terms or disclaimer screen, or a billing/upgrade screen, it stops and asks you to take over that same browser window.
@@ -28,7 +28,7 @@ No code in the bundle talks to VideoExpress; `index.js` only registers the skill
 
 **Or ask DSH in a chat that has the `plugin_manager` tool** (e.g. "install the local plugin at `/path/to/realistic-mini-dramas`"). That tool's `install_bundle` action takes the **absolute package directory** as `target`. Installing changes your profile for every session and needs your approval; it survives restarts.
 
-**Verify:** open the Plugins settings — the bundle should appear as **Realistic mini dramas** with the vertical-video icon and this description: "Produce a fast vertical mini drama or mock documentary in VideoExpress through Computer Use in your signed-in browser: script, storyboard, characters, shots, trim and export." In a new session ask "what does the realistic-mini-dramas skill do?" or simply start with the prompt from `SYSTEM_PROMPT.md`.
+**Verify:** open the Plugins settings — the bundle should appear as **Realistic mini dramas** with the vertical-video icon and this description: "Produce a fast Indian-set vertical mini drama or mock documentary in VideoExpress through Computer Use in your signed-in Chrome window: script, storyboard shown for your explicit approval before any generation, characters, shots, trim and export." In a new session ask "what does the realistic-mini-dramas skill do?" or simply start with the prompt from `SYSTEM_PROMPT.md`.
 
 On the author's Mac this exact install was run through `plugin_manager install_bundle` on 2026-12-27: it returned `application: "applied"` and the `realistic-mini-dramas` skill appeared in the catalog immediately, without a restart.
 
@@ -51,7 +51,7 @@ Paste `SYSTEM_PROMPT.md`. It tells the agent to read `PLAYBOOK.md` from this rep
 - https://raw.githubusercontent.com/sudheeeer/realistic-mini-dramas/main/PLAYBOOK.md
 - fallback parts: https://raw.githubusercontent.com/sudheeeer/realistic-mini-dramas/main/playbook/part-1-rules-intake-script.md, `part-2-style-and-character.md`, `part-3-shots-and-prompts.md`, `part-4-edit-deliver-troubleshoot.md`
 
-`PROMPT_COMPACT.md` is the shortened fallback if none of those can be read. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.1-dsh — Sections 0–9 complete.` — the agent checks that line so a truncated fetch is never mistaken for the whole playbook.
+`PROMPT_COMPACT.md` is the shortened fallback if none of those can be read. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.6.0-dsh — Sections 0–9 complete.` — the agent checks that line so a truncated fetch is never mistaken for the whole playbook.
 
 ## How DeepSeek Harness differs from the ChatGPT/Claude edition
 
@@ -59,6 +59,7 @@ Paste `SYSTEM_PROMPT.md`. It tells the agent to read `PLAYBOOK.md` from this rep
 |---|---|
 | Browser | **Computer Use** drives the real Google Chrome window you're signed in to. No cloud browser, no browser extension, no connection to the site's API |
 | Setting | **Indian-set by default** (Section 0): Indian names, Indian cast, Indian dress and Indian locations, checked in the Character Bible and in every returned picture. Another setting only when you ask for it for that story |
+| Story approval | **Mandatory Story Approval Gate (Section 2c).** After the intake the agent writes the script and storyboard, posts the complete story in chat (ending included) and waits. It generates no image, character portrait, Save Image or video until you explicitly approve ("approved", "go ahead", "yes, generate"). Changes are revised and shown again. After approval it posts the card and proceeds without asking again for each shot |
 | Permissions | No ChatGPT "Full access" setting. DSH's own approval prompts apply. In testing, window-directed `click`/typing on the Chrome window needed no system-input approval; `useSystemInput: true` was not needed. If DSH asks for approval, use that operation only when needed. Chrome's `setValue` does not change its checkboxes or the Image Type select — the agent clicks checkboxes and picks the select with Down ×3 + Return |
 | Tool names | `cua_run_code` (JS/TS program using the `cua` object). Everything else in the playbook that says "click", "read the page", "type" means a CUA action, described concretely in `skills/realistic-mini-dramas/references/dsh-computer-use.md` |
 | Production record | The upstream "Project source / chat memory" becomes a **file**: `production/<slug>/PRODUCTION.md` in the workspace, written with the file tools and kept current every shot. Chat gets only the 5-line card and compact checkpoints |
@@ -68,7 +69,7 @@ Paste `SYSTEM_PROMPT.md`. It tells the agent to read `PLAYBOOK.md` from this rep
 
 ## What was verified, and what wasn't
 
-On **2026-12-27** on the live app, three runs were made with DeepSeek Harness Computer Use: a Safari control probe (v1.4.0-dsh), a Chrome control probe (v1.5.0-dsh) and a **Chrome generation test (v1.5.1-dsh, the browser of this edition)**. Local evidence for the generation test is in `production/test-image-and-video/` (git-ignored; see its `PRODUCTION.md`).
+On **2026-12-27** on the live app, three runs were made with DeepSeek Harness Computer Use: a Safari control probe (v1.4.0-dsh), a Chrome control probe (v1.5.0-dsh) and a **Chrome generation test (v1.5.1-dsh, the browser of this edition)**. Local evidence for the generation test is in `production/test-image-and-video/` (git-ignored; see its `PRODUCTION.md`). The **Story Approval Gate** was added in v1.6.0-dsh at the user's request as a workflow rule in every entry point; no live drama was generated to exercise it.
 
 **Chrome generation test (v1.5.1-dsh) — one Indian-set shot end to end:**
 

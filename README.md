@@ -1,8 +1,8 @@
 # Realistic Mini Dramas — for DeepSeek Harness (VideoExpress)
 
-**v1.5.1-dsh · DeepSeek Harness edition · 2026-12-27**
+**v1.6.0-dsh · DeepSeek Harness edition · 2026-12-27**
 
-The DeepSeek Harness adaptation of [ai-playbooks/realistic-mini-dramas](https://github.com/ai-playbooks/realistic-mini-dramas) (v1.3.0). It is a prompt package — no app code and no automation script for VideoExpress. A DeepSeek Harness agent (`cua_run_code`, the Computer Use tool) produces a short vertical drama or a fictional mock documentary end to end in the [VideoExpress web app](https://app.videoexpress.ai/), using **your real, signed-in Chrome window**: script, storyboard, consistent characters, start images, image-to-video clips, dead-air trimming, save and export.
+The DeepSeek Harness adaptation of [ai-playbooks/realistic-mini-dramas](https://github.com/ai-playbooks/realistic-mini-dramas) (v1.3.0). It is a prompt package — no app code and no automation script for VideoExpress. A DeepSeek Harness agent (`cua_run_code`, the Computer Use tool) produces a short vertical drama or a fictional mock documentary end to end in the [VideoExpress web app](https://app.videoexpress.ai/), using **your real, signed-in Chrome window**: script, storyboard, consistent characters, start images, image-to-video clips, dead-air trimming, save and export. It first shows you the complete story in chat and generates nothing until you explicitly approve it.
 
 **Changing for this edition — the Indian setting.** Every drama is Indian-set: Indian cast, Indian wardrobe and Indian locations, unless the user explicitly asks for a different setting for a particular story. This is a default of this edition that goes beyond upstream, written into PLAYBOOK Section 0 and into the style tags, Character Bible and shot checks. It relies on prompt words and on the agent looking at the returned pictures.
 
@@ -12,6 +12,7 @@ Adapted for DSH by [@sudheeeer](https://github.com/sudheeeer). App steps are the
 
 | Upstream (ChatGPT / Claude / Codex) | This DeepSeek Harness edition |
 |---|---|
+| No story approval — goes from intake straight to generating | **Story Approval Gate (Section 2c, mandatory):** after intake the agent writes the script and storyboard, shows the complete story in chat (ending included) and waits. Nothing is generated — not even character portraits — until you explicitly approve. Changes are revised and shown again |
 | "Browser tool" / cloud browser | **Computer Use** (`cua_run_code`) driving **Google Chrome** on the desktop — the browser you are already signed in to. Verified patterns in [references/dsh-computer-use.md](skills/realistic-mini-dramas/references/dsh-computer-use.md) |
 | Neutral casting and locations; a Western default in examples | **Indian setting by default** (Section 0): Indian names, Indian cast, Indian dress (saree, kurta, salwar kameez, handloom, office formals as fits the milieu) and Indian locations; Playbook and worked-example characters are Indian |
 | ChatGPT **Full access** note and permission steps | Removed. DSH's own approval prompts, screen lock and browser prompts are respected; window-directed actions needed no system-input approval in testing |
@@ -32,7 +33,7 @@ Adapted for DSH by [@sudheeeer](https://github.com/sudheeeer). App steps are the
 
    > Mini Drama Producer. Topic: a nurse finds her own name on a stranger's chart. Style: Realistic. Length: 45 s.
 
-The agent asks once for Topic, Style, an optional reference video and an optional length (default 45 s). After your reply it posts a 5-line production card and starts. It writes its working record to `production/<slug>/PRODUCTION.md`, posts a checkpoint every five shots or fewer, trims, saves and exports — then reports the real status and the My Videos download link. Each image and video uses your VideoExpress credits.
+The agent asks once for Topic, Style, an optional reference video and an optional length (default 45 s). After your reply it writes the script and shot-by-shot storyboard into `production/<slug>/PRODUCTION.md`, posts the **complete story in chat** and asks whether to start generating. Nothing is generated before you explicitly approve at this **Story Approval Gate**; if you ask for changes, it revises the story and shows it again. After you approve, it records your approval, posts a 5-line production card and starts. It posts a checkpoint every five shots or fewer, trims, saves and exports — then reports the real status and the My Videos download link. Each image and video uses your VideoExpress credits.
 
 ### Three ways to run it in DeepSeek Harness
 
@@ -45,8 +46,10 @@ The agent asks once for Topic, Style, an optional reference video and an optiona
 ## What the agent does
 
 ```text
-Intake (one question) → production card → write production/<slug>/PRODUCTION.md
-Section 3–4: style row → Character Bible (full + upper-body lines) → consistent character portraits
+Intake (one question) → script and shot-by-shot storyboard → write production/<slug>/PRODUCTION.md
+STORY APPROVAL GATE: post the complete story in chat → wait for explicit user approval
+                 (changes → revise → show the full revised story → wait again)
+→ production card → Section 3–4: style row → Character Bible (full + upper-body lines) → consistent character portraits
 Section 5–6: per shot: Create Image → pick image → Create Video once → ledger
 Section 7: My AI Videos → New timeline → drag clips → Auto Align Clips → caption QC
            → trim dead air (or the honest fallback) → Auto Align Clips → Save → Export mp4
@@ -59,7 +62,7 @@ For **Mock Documentary** (mockumentary, Eschaton-style interview, or the referen
 
 | Path | What it is |
 |---|---|
-| [PLAYBOOK.md](PLAYBOOK.md) | **The full instructions** the agent reads and follows. Ends with `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.1-dsh — Sections 0–9 complete.` |
+| [PLAYBOOK.md](PLAYBOOK.md) | **The full instructions** the agent reads and follows. Ends with `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.6.0-dsh — Sections 0–9 complete.` |
 | [playbook/part-1…part-4](playbook/) | The same playbook split into four parts (Sections 0–2, 3–4, 5–6, 7–9) for stage-by-stage reloading after interruptions |
 | [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) | Short loader prompt for a DSH chat; shows the one-time setup facts and points at the playbook |
 | [DSH_SETUP.md](DSH_SETUP.md) | How to put this repo into DeepSeek Harness, install the skill bundle, and what to expect from Computer Use |
@@ -75,6 +78,7 @@ For **Mock Documentary** (mockumentary, Eschaton-style interview, or the referen
 
 ## Good to know
 
+- **You approve the story before anything is generated.** The agent shows the complete story, every shot and the cast in chat and waits for your explicit "approved" / "go ahead". Before that it cannot create images, character portraits or videos. Asking for changes brings you the revised full story to approve.
 - Each image and video generation uses your VideoExpress credits. A standard 45 s drama is about 15 images plus 15 videos, plus a few retries. The agent never buys credits or upgrades.
 - Every image and video is prompted Indian-set by default (Indian people, dress and locations). To request another setting for a particular story, say so in your intake message; the agent records the override in the production card.
 - VideoExpress renders up to 5 videos in parallel. Mock Documentary renders one at a time for continuity.

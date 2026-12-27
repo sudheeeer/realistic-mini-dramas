@@ -11,8 +11,8 @@ Most failures during a production are VideoExpress UI states, not harness faults
 ## The skill is listed, but the agent ignores it
 
 - New sessions pick up the bundle's prompt section automatically. In an old chat, ask the agent to **load the `realistic-mini-dramas` skill** or paste `SYSTEM_PROMPT.md`.
-- If `PLAYBOOK.md` was loaded from GitHub and the agent says it is cut off, it should load the four `playbook/part-*.md` files. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.1-dsh — Sections 0–9 complete.`
-- If the agent starts producing without asking the intake questions and the request did not already name a topic and style, point it back to Section 1.
+- If `PLAYBOOK.md` was loaded from GitHub and the agent says it is cut off, it should load the four `playbook/part-*.md` files. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.6.0-dsh — Sections 0–9 complete.`
+- If the agent starts producing without asking the intake questions when no topic was given, point it back to Section 1. **If it generates any image, character portrait, Save Image or video before showing you the story or before you approved it, stop it:** the **Story Approval Gate (PLAYBOOK Section 2c)** is mandatory. Ask it to post the complete story and wait for your explicit "approved" / "go ahead" first. Silence, a delayed reply or a vague comment is not approval; if it treated one as approval, say so. Asking for changes should bring you the full revised story at the gate again.
 - If the pictures come out Western, or the cast/dress/locations ignore the Indian setting, the edition's default (PLAYBOOK Section 0) was not loaded or not applied. Ask the agent to re-read Section 0 and the Indian-setting rules in Sections 3–6, check the style tag and Character Bible, and regenerate only if the user's request did not explicitly ask for another setting.
 
 ## Computer Use errors
@@ -57,4 +57,4 @@ Computer Use screenshots do not carry sound. The agent cannot judge voice, breat
 
 ## A previous platform failed where DeepSeek Harness may not
 
-Upstream v0.x shipped a Python CLI and an audit-first flow; sandboxed ChatGPT/Codex runs failed to launch processes and never reached the video. Upstream v1.x removed the CLI and moved everything to the browser; this edition moves that browser step to DeepSeek Harness Computer Use. There is no CLI, no install step and no pre-production audit here either — intake, then production.
+Upstream v0.x shipped a Python CLI and an audit-first flow; sandboxed ChatGPT/Codex runs failed to launch processes and never reached the video. Upstream v1.x removed the CLI and moved everything to the browser; this edition moves that browser step to DeepSeek Harness Computer Use. There is no CLI, no install step and no pre-production audit here either — intake, then the Story Approval Gate, then production.
