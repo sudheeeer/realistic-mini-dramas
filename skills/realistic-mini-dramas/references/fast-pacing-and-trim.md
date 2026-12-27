@@ -4,6 +4,8 @@
 
 Short-form video lives or dies in the first second, and every frozen frame loses viewers. This guide is the detail behind PLAYBOOK.md Sections 2, 6 and 7c.
 
+> **DeepSeek Harness edition note (v1.5.0-dsh).** The pacing rules are unchanged. Every drama is **Indian-set by default** (Indian cast, wardrobe and locations); when you turn a beat from this guide into a shot, carry the Indian setting and the style tag from PLAYBOOK Sections 0 and 3. Computer Use gives pictures, not sound — where this guide asks you to judge dialogue or silence by ear, mark the check `unverified` and use the honest trims in PLAYBOOK Section 7c.
+
 ## 1. Hook formulas for S01 (pick one)
 1. **Shock line:** "He's not dead. He's downstairs."
 2. **Threat:** "Open the door or she dies."

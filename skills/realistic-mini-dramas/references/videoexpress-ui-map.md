@@ -4,6 +4,8 @@ Observed live in the signed-in editor at https://app.videoexpress.ai/ on 2026-10
 
 The app steps were checked in a small full run in the live app on 2026-12-18 (a 3D-style test, two shots, in 9:16 and 16:9, from character image to saved projects and exports). Not yet verified live with this playbook: a full-length drama, Realistic and Mock Documentary.
 
+> **DeepSeek Harness edition note (v1.5.0-dsh).** The agent works in **Google Chrome** through Computer Use (`cua_run_code`); the exact verified controls (clicking checkboxes, choosing **Image Type** with Down ×3 + Return, typing into the textarea, re-reading the tree) are in [the DSH Computer Use reference](dsh-computer-use.md). On Chrome: `win.setValue` does not change checkboxes or the select — click and read back; typing the prompt re-ticks **Automatically enhance my image prompt**, so untick it again before **Create Image**; a fresh dialog resets **Image Type** to Human. Every prompt in this playbook and its examples is **Indian-set by default** (PLAYBOOK Section 0) — that styling does not change any control described here. The 2026-12-27 Chrome probe verified the dialog controls only; the full app steps below still rest on upstream's 2026-12-18 run.
+
 ## Top bar and the ≡ menu (seen live on 2026-12-18)
 - At narrower browser widths the top bar shows only **Save**, the orange **Export Video** button and **My Videos**. Wider windows may show more items.
 - **New** and **Open** are in the menu button (**≡**) at the top right. That menu also lists My Videos, My Purchases, Public Gallery, Workflows, Edit profile, Tutorials, Support and Log out. Click only **New** and **Open** there, nothing else.

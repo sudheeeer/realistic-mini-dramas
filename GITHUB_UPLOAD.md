@@ -30,7 +30,7 @@ Check the raw URL in a fresh browser tab: the last line of the fetched `PLAYBOOK
 
 ## How this copy was published
 
-On 2026-12-27, from the working copy on the author's Mac, with the `gh` CLI already signed in to `sudheeeer`:
+On 2026-12-27, from the working copy on the author's Mac, with the `gh` CLI already signed in to `sudheeeer` (this was the first publication, v1.4.0-dsh; later versions are pushed as normal commits to `main`):
 
 ```sh
 gh repo create sudheeeer/realistic-mini-dramas --public --source=. --remote=origin --push \

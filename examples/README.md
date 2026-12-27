@@ -2,6 +2,8 @@
 
 Copy-ready reference productions built exactly to `PLAYBOOK.md`: each uses its own format’s shot math, style row, prompts and pacing. Each prompt is written out in full, with the style tag and the Character Bible text spelled out every time, so nothing has to be filled in.
 
+> **v1.5.0-dsh:** all four packs are recast and relocated for the edition's default **Indian setting** — Indian names, Indian cast and wardrobe, Indian locations — and use the v1.5.0 style tags from PLAYBOOK Section 3. Use them as Indian-set examples; for a user who explicitly asks for a different setting, keep the structure and re-skin the cast, locations and wardrobe. The generation steps below are the upstream description; in DeepSeek Harness the agent drives **Google Chrome** via Computer Use and sets **Image Type** with the native select menu (see [the DSH Computer Use reference](../skills/realistic-mini-dramas/references/dsh-computer-use.md)).
+
 | Pack | Style | Image Type / Creative mode | Length | Shots |
 |---|---|---|---|---|
 | [realistic-the-last-delivery.md](realistic-the-last-delivery.md) | Realistic | Photorealistic (Cinematic) / OFF | 45 s | 15 |

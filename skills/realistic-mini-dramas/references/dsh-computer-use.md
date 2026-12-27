@@ -1,143 +1,98 @@
-# DeepSeek Harness Computer Use: verified patterns for VideoExpress
+# DeepSeek Harness Computer Use: verified Chrome patterns for VideoExpress
 
-This reference is the DeepSeek Harness edition of the "browser tool" instructions. It was written from live probes on macOS Safari on 2026-12-27. Everything under **Verified** was observed in the real app; **Not yet verified** lists what you must test carefully before trusting.
+Written from live probe runs on macOS on 2026-12-27: the **Google Chrome** probe (v1.5.0-dsh, the browser for this edition) and, where marked, the earlier Safari probe (v1.4.0-dsh). Use Chrome — do not switch to Safari. Everything below is behaviour that was actually seen; anything not yet run is marked **not yet verified**.
 
-DeepSeek Harness (DSH) drives the desktop through the `cua_run_code` tool. A program there uses the global `cua` object, `await`, and `inspect(...)` to print what you want to see. Applications and windows are handles you keep in variables between calls. The built-in `read` / `write` / `edit` tools handle files; `bash` is only for things like reopening Safari (see below), never for operating VideoExpress.
+**One rule: re-read before and after every action.** Element ids come from the latest successful accessibility read. They go stale after every click, toggle, navigation or DOM update.
 
-## The one rule
-
-**Every action ends with a fresh observation.** A CUA result says only that input was *dispatched*, not that the app did anything. Element ids, checkboxes and coordinates go stale on every change. After each click, key or type: re-read `getAccessibilityTree()` and/or take a new screenshot, confirm the expected state, and only then decide the next action. Never replay an uncertain action — observe first.
-
-## Before the first action
+## 1. Find the Chrome window
 
 ```js
-const caps = await cua.getCapabilities();
-inspect(caps);            // platform, permissions, sessionLocked, methods
+const caps = await cua.getCapabilities();          // check the tool is usable first
+const chrome = await cua.getApp('com.google.Chrome');
+let wins = await chrome.getWindows();
+let info = wins.find(w => w.isOnScreen && /Video Express/i.test(w.title));
+const win = await chrome.getWindow(info.windowId);
 ```
-- `sessionLocked === true` (or the desktop clearly is locked): stop UI actions; ask the user to unlock it. `null` means verify a usable desktop with a screenshot/tree first.
-- `permissions.accessibility` / `screenRecording` false: Computer Use cannot observe correctly; tell the user to grant them in the Computer Use permission page, or stop.
-- `methods` tells you which calls exist on this platform; use those.
 
-## Find the VideoExpress window
+- The on-screen window's title is `Video Express - Google Chrome`. Chrome's window list also contains other tabs and helper windows — ignore them and never read another tab's content.
+- If the window is gone or the page is stale: `open -a "Google Chrome" "https://app.videoexpress.ai/"` in the shell, or `cua.getApp('com.google.Chrome')` then `show()`, wait for the tree's `AXWebArea` URL to read `https://app.videoexpress.ai/` (it may briefly read `/login` while loading), then resume.
+- The Safari probe showed that a window-directed click was dispatched but did nothing until the app was brought to the front; in Chrome the prompt card stayed dim until `chrome.activate()` (one foreground change — tell the user in a line) and after that clicks registered. If a click is dispatched and nothing changes, take a fresh screenshot: if Chrome's title bar is dimmed, call `chrome.activate()` once, re-read, and retry.
+
+## 2. Read Chrome's accessibility tree
 
 ```js
-const safari = await cua.getApp('com.apple.Safari');   // asks consent once; do not bypass a refusal
-const ws = await safari.getWindows();
-inspect(ws.map(w => ({ id: w.windowId, title: w.title, on: w.isOnScreen, b: w.bounds })));
-const target = ws.find(w => w.title.includes('Video Express') && w.isOnScreen);
-const win = await safari.getWindow(target.windowId);
+const tree = await win.getAccessibilityTree({ maxElements: 1800 });
 ```
-- If no Safari window exists: `bash` → `open -a Safari "https://app.videoexpress.ai/"`, wait a few seconds, then re-list. (Verified.) `cua.getApp(...)` launches a stopped app; on a running Safari with no window, reopening the URL is the reliable route.
-- Safari may list an extra small on-screen window titled **"Window"** (with a `WindowSharingSessionButton`) beside the real one. Ignore it; select the window whose title contains **Video Express**.
-- Do not activate the app just to read it. Window-directed `invoke`, `click(id)`, `setValue` and keyboard calls worked without an explicit `app.activate()`.
-- **Frontmost matters for clicks (verified 2026-12-27, second probe).** While another app was frontmost, `win.click(id)` and `win.click([x,y], {relative:true})` on the "Create Video From Prompt" card arrow returned `dispatched: true` twice but the dialog did not open. After `safari.activate()` (a foreground change: tell the user first), the same element click opened the dialog and the UI then accepted clicks, typing and `invoke` without further activation. So: if a click/invoke is dispatched but the screenshot shows no change, `safari.activate()` once, re-read, retry that one action.
 
-## Read the page
+- The root is `AXWindow "Video Express - Google Chrome"`. Chrome's tree first lists **browser chrome**: Back/Forward, Reload, the address bar (`AXTextField ... "Address and search bar"`), bookmarks, tab strip, the menu bar. The page starts at `AXWebArea focused ... "Video Express" url="https://app.videoexpress.ai/"`. Roughly 400–700 lines in total; filter in memory for the lines you need rather than printing it all.
+- Web buttons look like `- [241] AXButton expanded=false "Vertical 9:16"`; checkboxes look like `- [280] AXCheckBox expanded=false valueWritable=true "Automatically enhance my image prompt" = "1"`; text fields look like `- [248] AXTextArea expanded=false valueWritable=true selectionWritable=true "Image Prompt" value="..."`.
+- A focused checkbox label loses its leading glyph (e.g. `" Use Creative mode"` becomes `"Use Creative mode"`) and its id shifts. Match by the readable words and re-read after every click.
+- Use `details: false` (default). `inspect(...)` in `cua_run_code` prints strings and screenshots.
+- Screenshots: `await win.getScreenshot()` returned a 1638×1028 px image of the Chrome window. Screenshot coordinates and `{ relative: true }` (0–999 thousandths of window width/height) are for this window. The screenshot is a downscaled preview if large; for tiny lettering use `acp_read_original_image` with its ref.
+
+## 3. Clicking and typing — what works in Chrome
+
+| Task | Verified pattern |
+|---|---|
+| Press a button / card / ratio button | `await win.click(id)` on the element's current id. Verified in Chrome on the prompt card, dialog `Vertical 9:16`, checkboxes, the Image Type select, the Image Prompt textarea and Close. Pick the dialog's own `Vertical 9:16` if the tree lists two (the left rail has one too). |
+| Toggle a checkbox | `await win.click(id)`, wait, re-read the tree and check `= "0"` / `= "1"`. Verified ON→OFF and OFF→ON on **Use Creative mode**, and OFF on **Automatically enhance my image prompt** and **Share this in the public gallery**. |
+| Change a checkbox value directly | **Does not work in Chrome.** `win.setValue(id, 0)` returned `dispatched: true` but the checkbox stayed `= "1"`; same for the select. Do not use setValue in Chrome; click and read back. (It worked in Safari — ignore that here.) |
+| Type into an empty text field | `await win.click(textareaId)` then `await chrome.typeText(text)` — verified in Chrome on **Image Prompt**; the tree's `value="..."` then contained the full prompt. |
+| Replace existing text | In Safari (verified): `win.click(textareaId)`, `safari.pressKey('a', ['cmd'])`, `safari.typeText(newText)`. In Chrome this select-all replacement is **not yet verified**; check the `value="..."` readback either way. |
+| Choose the Image Type select | **Keyboard only** (see §4). Clicking the popup opens a native menu; `win.click` on its `AXMenuItem` ids is not the way. |
+| Scroll | `win.scroll({x, y, deltaLinesX: 0, deltaLinesY: -4})` — not yet exercised in Chrome (Safari had no scroll need in the probe). If the control is below the fold, try `win.scroll` over the dialog area, or click a visible element inside the dialog. |
+
+Window-directed input (`win.click`, `win.typeText` via the app object, etc.) worked without a system-input approval prompt. `useSystemInput: true` is only a last resort when window-directed input is refused, and needs the user's approval.
+
+## 4. Image Type: the native select menu (verified in Chrome)
+
+Clicking the popup opens Chrome's real native select popup. The web screenshot shows the window dimmed and the tree shows `AXPopUpButton expanded=true = "Image Type: Human"` plus two sets of `AXMenuItem` rows (one web-side, one native). Set it like this:
 
 ```js
-let ax = await win.getAccessibilityTree({ maxElements: 1400 });
-const lines = ax.split('\n');
-inspect(lines.filter(l => /AXButton|AXCheckBox|AXTextArea|AXPopUpButton/.test(l)).slice(0, 40).join('\n'));
-```
-Safari exposes the page as an `AXWebArea` with web-ARIA roles and values, e.g.
-
-```
-- [203] AXCheckBox expanded=false valueWritable=false " Share this in the public gallery" = "1"
-- [149] AXTextArea focused expanded=false valueWritable=true selectionWritable=true "Image Prompt" value="" placeholder="…" selection=[0,0]
-- [212] AXButton expanded=false " Create Image"
-- [16]  AXButton focused expanded=false " My Videos"
+let line = tree.split('\n').find(l => l.includes('AXPopUpButton') && l.includes('Image Type'));
+await win.click(line.match(/\[(\d+)\]/)[1]);        // opens the menu
+for (let i = 0; i < 3; i++) await chrome.pressKey('Down');   // Human -> 2D -> 3D -> Photorealistic
+await chrome.pressKey('Return');
 ```
 
-- Element ids (`149`, `203`, …) are valid only for that snapshot. Re-read after every action. Deduplicated labels may carry private-use icon glyphs — match on a **substring** of the label (e.g. `l.includes('Share this in the public gallery')`), not on an exact quoted string.
-- The tree is big (the home screen is ~300–350 lines). Filter in memory or save it to a workspace file; do not print the whole thing every time.
-- A tree read replaces the previous snapshot for that window object. Re-select the window object after a long gap if a read fails as stale.
-- Screenshots: `const shot = await win.getScreenshot(); inspect(shot);` gives a downscaled preview (on this Mac a 1271×1084 window returned 1414×1206 pixels). Use the accessibility tree for exact text; the screenshot for layout, canvases, timeline and anything the tree lacks. If tiny lettering matters, `acp_read_original_image` with the screenshot's ref returns the original.
+- Starting from the fresh default `Image Type: Human`, **3 × `Down`** selects `Image Type: Photorealistic (Cinematic)` (the order is Human, 2D, 3D, Photorealistic (Cinematic), Other). After each press the *native* `AXMenuItem ... selected` row moved: 2D, then 3D, then Photorealistic (Cinematic). Read that row (and the popup value after Return) rather than counting blindly if the starting value is unknown.
+- Key names are `Down` and `Return` — not `ArrowDown`.
+- After `Return`, read `AXPopUpButton ... = "Image Type: Photorealistic (Cinematic)"`. If the menu closed with the old value, reopen it and repeat; never assume it changed.
+- A fresh dialog resets Image Type to **Human**, so do this every time.
+- In Safari the same result was reached by `win.invoke` on the `AXMenuItem "Image Type: Photorealistic (Cinematic)"` row. That was Safari-specific; in Chrome use the Down/Return pattern.
 
-## Press a button
+## 5. Verified dialogue controls (Chrome probe, 2026-12-27)
 
-```js
-const m = ax.match(/\[(\d+)\] AXButton[^\n]*"Create Image"/);
-if (!m) throw new Error('Create Image button not in tree');
-inspect(await win.invoke(m[1]));
-```
-Verified on buttons: **My Videos**, **Close**, and the **Not today** decline button of Safari's "Protect your account" password prompt. If `invoke` is not dispatched (no default action), use `win.click(id)` with a fresh id. For an unlabeled glyph that has no accessible action, fall back to a fresh screenshot plus a coordinate click.
+`Create with AI` (right rail) → the **Create Video From Prompt** card opens the dialog.
 
-## Toggle a checkbox
+- Ratio: the dialog's `Vertical 9:16` / `Landscape 16:9` buttons (`AXButton`); the selected one is highlighted purple in the screenshot. Tree labels don't expose the selection, so confirm visually.
+- Defaults seen when fresh: Image Type `Human`; checkboxes `Use Creative mode` = 0, `Automatically enhance my image prompt` = 1, `Use Consistent Character` = 0, `Lipsync HD Video` = 0, `Narration Video` = 0, `Share this in the public gallery` = 1, `Advanced Mode` = 0.
+- Unticking `Use Creative mode` keeps the Image Type select enabled; ticking it greys the select. Keep Creative ON only for 3D, 2D and Other (PLAYBOOK Section 3).
+- Textareas: `AXTextArea "Image Prompt"` and `AXTextArea "Video and Audio Prompt"`.
+- **Typing re-ticks `Automatically enhance my image prompt`** — observed in both Safari and Chrome. After typing the prompt the checkbox read `= "1"` again. Untick it (click, wait, read `= "0"`) immediately before Create Image. This is why we never trust an earlier tick-off.
+- `Close` (the dialog button) and the top-right X both close the dialog; the Chrome probe closed without generating.
 
-```js
-const cb = ax.match(/\[(\d+)\] AXCheckBox[^\n]*Share this in the public gallery[^\n]*= "(\d)"/);
-if (cb && cb[2] === '1') inspect(await win.click(cb[1]));
-// re-read; the checkbox line must now end = "0"
-```
-Verified: `win.click(id)` changed "Share this in the public gallery" 1 → 0 and back. `invoke` on a checkbox was not assumed. **Always set every checkbox for every shot and read its `= "0"/"1"` value back** — the dialog can reset them.
+## 6. What was actually run end to end
 
-## Type into a text field
+- **Safari probe (2026-12-27, v1.4.0-dsh)** — because Chrome was not yet the chosen browser: opened the dialog, set Image Type `Photorealistic (Cinematic)` (via Safari's AXMenuItem invoke), selected `Vertical 9:16`, unticked auto-enhance and public-gallery sharing, typed an Image Prompt, clicked **Create Image**, saw a loading tile and the generation id `6581d479-cffc-4de5-88b3-0e309a7eec2d`, and after about 25–35 s **one** vertical image arrived (a woman with wet dark hair holding an envelope, framed mid-chest up). Buttons `Zoom Image`, `Save Image` appeared; `Create Video` became enabled. Clicked **Save Image** (invoke) → toast `Your image has been saved in your Media Library in the category "My AI Images".` The image was saved under My AI Images. Only **one** image came back (upstream saw two in a carousel) — treat a lone image as the only result if it passes the framing check. **No Create Video was pressed.**
+- **Chrome probe (2026-12-27, v1.5.0-dsh)** — selected the Chrome window, opened the dialog, selected `Vertical 9:16` (purple highlight), unticked `Share this in the public gallery`, opened the Image Type native menu with Down ×3 + Return to `Photorealistic (Cinematic)`, toggled `Use Creative mode` ON then OFF (read back both times), typed a prompt into Image Prompt (value read back; auto-enhance re-ticked and was read back), and closed the dialog **without generating an image** (so that no credits were spent a second time). Also dismissed nothing manually: Chrome's own "Protect your account" two-factor panel was showing on first launch and had disappeared by the time the page finished loading.
+- **Not yet verified in either probe / through the bundle:** Create Image in Chrome, Create Video and completion, Video and Audio Prompt typing, Advanced Mode controls, the Manual Video Length slider, Use Consistent Character picker, timeline drag / cut / trim, Save, Export, My Videos download, and a full drama end to end. Say so honestly in checkpoints and delivery; use the fallbacks in PLAYBOOK 7b/7c and Section 9.
 
-The controlled React text areas accept both routes below. **Prefer the keyboard route** because it produces real typing events.
+## 7. Chrome-owned prompts and interruptions
 
-```js
-// 1. Focus the right field (click it if the tree does not say focused)
-let area = ax.match(/\[(\d+)\] AXTextArea[^\n]*"Image Prompt"/);
-if (!/AXTextArea focused[^\n]*"Image Prompt"/.test(ax)) inspect(await win.click(area[1]));
-// 2. Select everything already in it, then type the replacement
-inspect(await safari.pressKey('a', ['cmd']));
-inspect(await safari.typeText('your whole prompt here'));
-// 3. Re-read and check the value the app now shows
-```
-Verified: `safari.typeText()` inserted text into the focused "Image Prompt"; `safari.pressKey('a', ['cmd'])` selected the whole value (`selectedText="HELLO TYPED"`); `safari.pressKey('Backspace')` cleared the selection. `win.setValue(id, 'text')` also changed the textarea's value and selection, and `setValue(id, '')` cleared it; use it as a fallback if typing does not land, then verify via the tree and a screenshot.
+- On launch Chrome showed its own "Protect your account" two-factor panel over the bottom-right corner. It cleared itself within a few seconds in the probe. If it stays: click **Not today** (its decline button; find it by label in the tree) or press `Escape`. **Never** click `Turn on`, never enable two-factor, change a password, accept browser offers or install extensions for the user. If it still blocks, ask the user to dismiss it.
+- Login / verification / Terms / payment / upgrade screens belong to VideoExpress: stop and ask the user to take over the same Chrome window, then re-read the page when they reply 'done'. Never ask for passwords or codes in chat.
+- If Computer Use reports `SESSION_LOCKED` or the desktop is locked, stop UI actions and ask the user to unlock the desktop session.
+- If a control is reported `WINDOW_OBSCURED` or `FOREGROUND_REQUIRED`, re-observe; explain the focus change and call `chrome.activate()` once, then take a fresh screenshot/tree before retrying.
 
-- Newlines in a prompt: prefer one paragraph or `\n` in `typeText`; re-read the value to confirm. For pasted multi-line text, app-level `paste` exists but was not probed here.
-- If typing goes nowhere: is the field really focused? Is a prompt/dialog covering it? Re-observe; do not type the same text twice into an unknown focus.
+## 8. Reviewing images: the Indian-setting check
 
-## Screens, coordinates, scroll and drag
+The Indian setting is mandatory (PLAYBOOK Section 0). When you look at a portrait or a shot still, check the people look Indian (skin tone, hair, face) and that the wardrobe and location are Indian. If it drifted Western, make the Indian descriptors in the prompt more specific and earlier, and regenerate **once** within the per-shot attempt limit. Record the result in the ledger. Do not claim a shot is Indian-set if the picture you saw says otherwise. The screenshots show pictures only — they never tell you what the audio sounds like: mark audio checks `unverified`.
 
-- Coordinates are **pixels in the most recent screenshot** (`win.click([x, y])` / `win.drag([x1,y1],[x2,y2])`). Take a fresh screenshot immediately before, and prefer `relative: true` with 0–999 thousandths of window width/height when geometry may change. Element-id clicks are safer than guessed points.
-- Scroll (not yet verified in this app): `win.scroll({ x, y, deltaLinesX: 0, deltaLinesY: -8 })` with the pointer over the dialog/timeline area; positive Y reveals content above. Re-read the tree after.
-- Drag (not yet verified in this app): `win.drag([x1,y1],[x2,y2])`; for timeline clip placement/trimming, observe the result (clip count, position) after each drag. VideoExpress's auto-align buttons are more forgiving than pixel-perfect drops.
-- If an input reports `FOREGROUND_REQUIRED` or `WINDOW_OBSCURED`: stop, re-observe, dismiss the covering prompt if it is a browser prompt, otherwise say the window needs foreground and call `app.activate()` once, then take a new screenshot and retry at the newly observed point. Never repeat the same input blind.
-- `WINDOW_CHANGED`, `STALE_SNAPSHOT`, `SCREENSHOT_REQUIRED`: take a fresh observation before any further input.
-- `useSystemInput: true` (real system pointer/keyboard) is the most disruptive level. It was not needed for any verified pattern here. Use it only when window-directed input is refused, and only after the user's approval through DSH's prompt.
+## 9. Production record
 
-## Browser-owned prompts
+Keep `production/<slug>/PRODUCTION.md` in the workspace with file tools: script, shot list, Character Bible lines (full + upper-body), style row, setting line (Indian-set region/milieu/language, or the user's explicit override), the ledger (per shot: status, generation id, retry count), and the resume block. Update it after every accepted generation and editing stage. Chat checkpoints at least every five shots and after the last shot remain mandatory.
 
-Safari's own panels belong to the browser, not to VideoExpress. On this machine Safari showed a **"Protect your account — Turn on two-factor sign-in now"** panel. We pressed **Not today** via `win.invoke` on its button and it closed. Never press "Turn on", never change a password or enable 2FA for the user. For a cookie/notification banner, decline it. If the browser needs credentials, a verification code or a legal acceptance, that is a **user takeover**: ask the user to use that same window, reply "done", then take a fresh tree and screenshot and continue from your ledger.
+## 10. Code hygiene
 
-## Verified app controls (2026-12-27, macOS Safari)
-
-- **Home:** VideoExpress editor loads signed in; the right rail is on **Create with AI** with cards "Create Video From Prompt", "Text To Video", "First Frame, Last Frame", "Smart Edit", "Stylize Character", "Image To Video". Clicking the top-bar **My Videos** opens an in-editor dialog with the saved project rows (Play / Download / Delete icons per row) and a hosting notice ("files … hosted for up to 50 days"); close it with its **Close** button.
-- **"Create Video From Prompt" dialog** (opened via the card's arrow button): two text areas, `AXTextArea "Image Prompt"` and `AXTextArea "Video and Audio Prompt"` (with outer placeholders); aspect buttons labelled "Landscape 16:9" / "Vertical 9:16" inside the dialog (plus unlabeled `Landscape\n16:9` / `Vertical\n9:16` buttons on the canvas behind it — use the in-dialog ones or read the screenshot); `AXPopUpButton "Image Type: Human"`; checkboxes **Use Creative mode** (0), **Automatically enhance my image prompt** (1), **Use Consistent Character** (0), **Lipsync HD Video** (0), **Narration Video   (Choose my Audio)** (0), **Share this in the public gallery** (1), **Advanced Mode** (0); buttons **Use from Library**, **Enhance Prompt**, **Create Image**, **Consistent Character** (disabled), **Create Video** (disabled until an image exists), and **Close** at the bottom. The dialog has a small unlabeled glyph button near the aspect buttons as well; the labelled **Close** button worked to dismiss the dialog.
-- All probe entries were cleared or restored afterwards; no image or video was generated.
-
-## Verified app controls — image generation (2026-12-27, second probe)
-
-One Realistic image was generated end to end through Computer Use, then saved.
-
-- **Image Type (native select):** `win.click(id)` on `AXPopUpButton = "Image Type: Human"` opened the menu; the accessibility tree then listed `AXMenuItem`s `"Image Type: Human"`, `"…: 2D"`, `"…: 3D"`, `"…: Photorealistic (Cinematic)"`, `"…: Other"` (they advertise only `["Cancel"]`). `win.invoke(id)` on the Photorealistic item selected it — the popup then read `= "Image Type: Photorealistic (Cinematic)"`. Keyboard fallback (not needed): arrow keys + Return.
-- **Ratio:** clicking the in-dialog `AXButton "Vertical 9:16"` made it the purple highlighted button (screenshot check; the tree does not mark the selected one).
-- **Typing the prompt:** click the `AXTextArea "Image Prompt"`, `safari.typeText(prompt)`, then re-read its `= "…"` value. **Typing re-ticked "Automatically enhance my image prompt" 0 → 1** — untick it again (`win.click` on the checkbox) and read it back **before** Create Image. Leave the other checkboxes as read.
-- **Create Image:** `win.click` on the `AXButton "Create Image"` showed a loading tile in the dialog and a generation ID as `AXStaticText` at the bottom-left (e.g. `6581d479-cffc-4de5-88b3-0e309a7eec2d`). The result appeared about 25–35 s after the click.
-- **Result shown:** in this run **one** vertical image came back (the upstream playbook expects two in a carousel; no carousel arrows were visible here — watch for either). The tree then exposed `AXButton … help="Zoom Image"` and `AXButton … help="Save Image"`, and **Create Video** became enabled. Framing and prompt were followed.
-- **Save Image:** `win.invoke(id)` on the `help="Save Image"` button → ~4 s spinner → toast `Your image has been saved in your Media Library in the category "My AI Images".` (read from the tree). This is the section-4 save; no Consistent Character disclaimer appeared because Consistent Character was not used.
-
-## Not yet verified (probe before trusting)
-
-- **Create Video** and video completion, the Consistent Character picker/disclaimer, Advanced Mode's internal controls (sliders, checkboxes) via CUA, choosing between multiple images in the carousel (only one result appeared in the generation probe).
-- Scrolling dialogs/timeline with `win.scroll`, and dragging clips or trim edges with `win.drag`.
-- Auto Align Clips, Cut/Delete menus, Save project dialog, Export, My Videos download.
-- Sampling a playing preview with screenshots to check motion/caption burn-in.
-- **Audio:** Computer Use returns still screenshots; it does not give you sound. You cannot hear a take's delivery, breaths, room tone or clipped consonants. For Mock Documentary keep the recorded clip ranges, mark audio `unverified` in the ledger, and say in the delivery that playback/audio was not verified. For standard formats use the Section 7c default trims when motion or audio cannot be judged, and label them approximate.
-
-Record anything new you verify here (date, version, what worked) so the next run does not repeat the probe.
-
-## The production record and ledger (survives context loss)
-
-Use the file tools, not shell redirection, to keep the single source of truth in the workspace:
-
-`production/<slug>/PRODUCTION.md` holds: script, shot list with S-tags, Character Bible lines (full + upper-body), style row, the running ledger (per shot: tag, image state, generation ID, render status, retries; project name; timeline/trim status; export status and link; exact next action), and the resume block from PLAYBOOK Section 2d. Update it after every accepted generation and editing stage. The chat gets the short production card and a compact checkpoint at least every five shots and after the last shot. After a context summary, read this file first, then reload the relevant playbook part, then re-read the app state (**My AI Videos**, saved projects, **My Videos**) before acting.
-
-## Small code hygiene
-
-- Keep `safari` and `win` handles in REPL variables; re-create them if variables are cleared. Re-read the tree after any error.
-- Wrap multi-step UI actions in a helper that logs each step's observation, e.g. `const step = async (label, fn) => { const r = await fn(); inspect(label, r); return r; }`.
-- `inspect` with a huge string is costly: filter lines to the roles/labels you need.
-- Do not print the whole accessibility tree into chat every time; save it to a workspace file if you must search it at length.
+Keep `chrome`, `win` (your selected window) and the latest tree in remembered variables; re-read the tree inside each program rather than reusing ids from a previous one. Use regex on the visible label or `help` text to find controls. Do not call `win.setValue` in Chrome; do not send `useSystemInput: true` unless a window-directed action is refused and the user approved it.
