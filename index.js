@@ -1,5 +1,5 @@
 /**
- * Host half of the realistic-mini-dramas bundle (DeepSeek Harness edition, v1.5.0-dsh).
+ * Host half of the realistic-mini-dramas bundle (DeepSeek Harness edition, v1.5.1-dsh).
  *
  * Registers one skill — the VideoExpress mini drama workflow — and a short
  * system-prompt section that tells the agent when to load it.

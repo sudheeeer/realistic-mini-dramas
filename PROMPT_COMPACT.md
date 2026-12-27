@@ -1,4 +1,4 @@
-# Compact prompt (v1.5.0-dsh — DeepSeek Harness edition, Google Chrome + Indian setting)
+# Compact prompt (v1.5.1-dsh — DeepSeek Harness edition, Google Chrome + Indian setting)
 
 **Where it goes:** not in Custom Instructions (too long). Paste everything below the line into a DeepSeek Harness chat that has the Computer Use tool (`cua_run_code`) and this repository folder open, or keep it as a file in the workspace and ask the chat to follow it. It is a shortened `PLAYBOOK.md` for when the full playbook cannot be loaded; the full playbook is self-contained and preferred. See `DSH_SETUP.md`. For most people the short `SYSTEM_PROMPT.md` is easier: it loads `PLAYBOOK.md` from this repository.
 

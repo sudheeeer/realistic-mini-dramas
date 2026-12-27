@@ -2,7 +2,7 @@
 
 **Slug:** `realistic-mini-dramas-workflow`
 **Upstream creator:** @videoexpress · **DSH adaptation:** [@sudheeeer](https://github.com/sudheeeer)
-**Version:** 1.5.0-dsh · 2026-12-27
+**Version:** 1.5.1-dsh · 2026-12-27
 **Tools:** VideoExpress (https://app.videoexpress.ai/) · DeepSeek Harness Computer Use (`cua_run_code`) in the user's signed-in Google Chrome window (macOS tested) · file tools for the production record
 **Tags:** mini drama, Indian drama, Indian setting, Indian cast, mock documentary, mockumentary, short drama, TikTok, Instagram Reels, YouTube Shorts, 9:16, vertical video, AI video, realistic, 3D, 2D, anime, consistent character, DeepSeek Harness, Computer Use
 **Thumbnail:** `assets/thumbnail/thumbnail-1200x630.png` (animated: `thumbnail-animated.gif` / `.mp4`)

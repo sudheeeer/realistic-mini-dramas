@@ -1,6 +1,6 @@
 # Using this repository in DeepSeek Harness
 
-This is the DeepSeek Harness edition (v1.5.0-dsh) of the realistic-mini-dramas prompt package. It can be used three ways — the first is recommended, the other two need no installation.
+This is the DeepSeek Harness edition (v1.5.1-dsh) of the realistic-mini-dramas prompt package. It can be used three ways — the first is recommended, the other two need no installation.
 
 Two things mark this edition out from upstream: the agent drives **Google Chrome** through DeepSeek Harness Computer Use, and **every drama is Indian-set by default** — Indian cast, Indian wardrobe and Indian locations — unless you explicitly ask for a different setting for a particular story (PLAYBOOK Section 0).
 
@@ -10,7 +10,7 @@ Two things mark this edition out from upstream: the agent drives **Google Chrome
 |---|---|
 | **DeepSeek Harness desktop** with the **Computer Use** tool (`cua_run_code`) | The agent drives the browser with CUA. `cua.getCapabilities()` shows whether the platform supports it |
 | **Screen Recording + Accessibility** for the Computer Use helper | Needed to read the browser window's accessibility tree and take screenshots. Grant them in the Computer Use permission page / macOS System Settings if DSH reports them missing |
-| **Google Chrome signed in to https://app.videoexpress.ai/** | Chrome is the browser of this edition (v1.5.0-dsh). `open -a "Google Chrome" "https://app.videoexpress.ai/"` opens it; the agent then selects the window titled "Video Express - Google Chrome" |
+| **Google Chrome signed in to https://app.videoexpress.ai/** | Chrome is the browser of this edition (v1.5.1-dsh). `open -a "Google Chrome" "https://app.videoexpress.ai/"` opens it; the agent then selects the window titled "Video Express - Google Chrome" |
 | **This repository reachable** | Installed as a skill bundle, or open as the chat's workspace, or the playbook loaded from GitHub |
 
 The agent never needs your VideoExpress password. If VideoExpress shows a login/verification page, a one-time Terms or disclaimer screen, or a billing/upgrade screen, it stops and asks you to take over that same browser window.
@@ -51,7 +51,7 @@ Paste `SYSTEM_PROMPT.md`. It tells the agent to read `PLAYBOOK.md` from this rep
 - https://raw.githubusercontent.com/sudheeeer/realistic-mini-dramas/main/PLAYBOOK.md
 - fallback parts: https://raw.githubusercontent.com/sudheeeer/realistic-mini-dramas/main/playbook/part-1-rules-intake-script.md, `part-2-style-and-character.md`, `part-3-shots-and-prompts.md`, `part-4-edit-deliver-troubleshoot.md`
 
-`PROMPT_COMPACT.md` is the shortened fallback if none of those can be read. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.0-dsh — Sections 0–9 complete.` — the agent checks that line so a truncated fetch is never mistaken for the whole playbook.
+`PROMPT_COMPACT.md` is the shortened fallback if none of those can be read. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.1-dsh — Sections 0–9 complete.` — the agent checks that line so a truncated fetch is never mistaken for the whole playbook.
 
 ## How DeepSeek Harness differs from the ChatGPT/Claude edition
 
@@ -68,28 +68,23 @@ Paste `SYSTEM_PROMPT.md`. It tells the agent to read `PLAYBOOK.md` from this rep
 
 ## What was verified, and what wasn't
 
-On **2026-12-27** on the live app, two probes were run with DeepSeek Harness Computer Use.
+On **2026-12-27** on the live app, three runs were made with DeepSeek Harness Computer Use: a Safari control probe (v1.4.0-dsh), a Chrome control probe (v1.5.0-dsh) and a **Chrome generation test (v1.5.1-dsh, the browser of this edition)**. Local evidence for the generation test is in `production/test-image-and-video/` (git-ignored; see its `PRODUCTION.md`).
 
-**Chrome probe (v1.5.0-dsh — the browser of this edition):**
+**Chrome generation test (v1.5.1-dsh) — one Indian-set shot end to end:**
 
-- found the Chrome window titled "Video Express - Google Chrome" among Chrome's other tabs; the page briefly showed `/login`, then loaded signed in;
-- opened the **Create Video From Prompt** dialog from the right-rail card;
-- selected `Vertical 9:16` in the dialog; the highlight turned purple;
-- opened the **Image Type** native select and chose **Photorealistic (Cinematic)** with keyboard Down ×3 + Return (starting from Human); read the chosen value back;
-- toggled **Use Creative mode** ON and back OFF, and read it back both times (the Image Type select greys out while it is ON);
-- unticked **Share this in the public gallery** (it was ON by default);
-- clicked the **Image Prompt** textarea and typed a prompt with `chrome.typeText`; the full value read back in the tree; typing re-ticked **Automatically enhance my image prompt**;
-- closed the dialog without generating a second image. Chrome's own "Protect your account" prompt appeared on first launch and cleared itself before the page finished loading; it was not clicked.
+- Opened the **Create Video From Prompt** dialog from the right-rail card; chose `Vertical 9:16` (purple highlight) and `Photorealistic (Cinematic)` (Image Type native select: click popup, Down ×3, Return — read back). Unticked auto-enhance and `Share this in the public gallery`; Creative mode, Consistent Character, Lipsync and Narration off.
+- Typed both the Image Prompt and the Video and Audio Prompt with `chrome.typeText`; the values read back in full. Typing re-ticked `Automatically enhance my image prompt` — unticked again and read 0.
+- Turned **Advanced Mode** ON: `Automatically enhance my video prompt` 0, `Video Only (No Sound)` 0, `Manual Video Length, sec` 1, slider `AXSlider` read back **4** (a click by element id landed on 7; Left ×3 took it to 4).
+- Clicked **Create Image** once. One 9:16 image came back in **~8–10 s** (generation id `2393ba3b-8175-4866-8723-b87ef68b246e`): an Indian woman in a mustard handloom kurta with a braid and silver jhumkas holding masala chai at an old-Hyderabad roadside stall, an Indian chaiwala and steel kettle behind her. **Only one image appeared** (no carousel). **Save Image** → toast `Your image has been saved in your Media Library in the category "My AI Images".`
+- Clicked **Create Video** once → toast `Your video will appear in your Media Library under the My Media tab when it’s ready.` and `Video: f6edaa27-7634-416b-a473-7559f371c1e4`. About **one minute** later the toast `The generation of your AI Video has been successfully completed.` appeared with **Show me**; `win.invoke` opened Media Library → My Media (window `click` did not dismiss the toast).
+- The clip card showed `2.51 MB • 1080x1920`. Double-click opened the card's context menu; **Details** showed the prompts, `Image Style: photorealistic` and the id (no duration). **Download** opened Chrome's native **Save sheet** in a separate window; saving it into `production/test-image-and-video/` gave a file measured by ffprobe: **4.04 s, 1080×1920, 24 fps, 97 frames, H.264 video + AAC LC stereo 48 kHz** — the 4 s manual length was honoured.
+- Frame review of that MP4: the woman lifts the glass, sips, lowers it and smiles while the kettle pours behind; Indian casting and setting held in every sampled frame; no burned-in text. **Deviations:** a prompt saying `Locked camera.` still produced a visible push-in; a still requested as mid-chest returned three-quarter. Prompt wording is a request, so check results.
 
-**Safari probe (v1.4.0-dsh, the first run of that day):**
+**Chrome control probe (v1.5.0-dsh):** dialog opened, `Vertical 9:16`, `Photorealistic (Cinematic)` via Down ×3 + Return, Creative mode toggled ON→OFF with readback, Share unticked, prompt typed with value read back (typing re-ticked auto-enhance), dialog closed without generating. Confirmed `win.setValue` does not change Chrome checkboxes or the select, and `chrome.activate()` was needed before clicks registered after a browser focus change.
 
-- the Safari page, accessibility tree, **My Videos** dialog, and the prompt dialog's two text areas with typing and `setValue` (Safari only — `setValue` does nothing in Chrome);
-- an Image Type choice via Safari's `AXMenuItem` invoke; **Vertical 9:16**; **Create Image** → **Save Image** → toast `Your image has been saved in your Media Library in the category "My AI Images".` One test image came back in ~25–35 s as a single 9:16 image (generation ID `6581d479-cffc-4de5-88b3-0e309a7eec2d`, screenshot in `production/test-one-generation/`); typing the prompt re-ticked **Automatically enhance my image prompt** there too;
-- that test image predates the Indian-setting default and shows a Western-looking woman; it is a control test, not a drama deliverable.
+**Safari control probe (v1.4.0-dsh):** `My Videos` dialog, prompt dialog, Image Type via Safari `AXMenuItem` invoke, one complete image generation in ~25–35 s (generation id `6581d479-cffc-4de5-88b3-0e309a7eec2d`; Western-looking woman because the Indian default came later) and Save Image → same toast. No video.
 
-No video was generated and no project saved, exported or shared in either probe.
-
-**Not yet verified through DeepSeek Harness:** Create Image and Create Video in Chrome, video completion, selecting among multiple image results (only one appeared in the generation test), scrolling, dragging clips or trim edges, timeline alignment/trim, project save, export, and sampling a playing preview. The app steps for those come from upstream's v1.3.0 live test. Treat first attempts with the Section 9 retry rules and the fallbacks in Section 7.
+**Still not verified through DSH:** selecting among multiple image results (only one appeared), in-app Play preview (playback was verified from the downloaded MP4), audio content (an audio stream exists; the agent cannot hear), scrolling in the app, dragging clips or trim edges, timeline alignment/trim/Auto Align, project Save, Export, My Videos download and a full drama end to end. The app steps for those remain upstream v1.3.0's live test; use the retry rules and Section 7 fallbacks on first attempts.
 
 ## Where things are
 

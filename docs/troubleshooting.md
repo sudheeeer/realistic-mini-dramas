@@ -11,7 +11,7 @@ Most failures during a production are VideoExpress UI states, not harness faults
 ## The skill is listed, but the agent ignores it
 
 - New sessions pick up the bundle's prompt section automatically. In an old chat, ask the agent to **load the `realistic-mini-dramas` skill** or paste `SYSTEM_PROMPT.md`.
-- If `PLAYBOOK.md` was loaded from GitHub and the agent says it is cut off, it should load the four `playbook/part-*.md` files. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.0-dsh — Sections 0–9 complete.`
+- If `PLAYBOOK.md` was loaded from GitHub and the agent says it is cut off, it should load the four `playbook/part-*.md` files. The full playbook ends with the line `END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.5.1-dsh — Sections 0–9 complete.`
 - If the agent starts producing without asking the intake questions and the request did not already name a topic and style, point it back to Section 1.
 - If the pictures come out Western, or the cast/dress/locations ignore the Indian setting, the edition's default (PLAYBOOK Section 0) was not loaded or not applied. Ask the agent to re-read Section 0 and the Indian-setting rules in Sections 3–6, check the style tag and Character Bible, and regenerate only if the user's request did not explicitly ask for another setting.
 

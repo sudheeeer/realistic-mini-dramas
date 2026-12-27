@@ -1,6 +1,6 @@
 {
   "name": "@local/realistic-mini-dramas",
-  "version": "1.5.0-dsh",
+  "version": "1.5.1-dsh",
   "private": true,
   "description": "Indian-set realistic mini dramas and mock documentaries in VideoExpress through DeepSeek Harness Computer Use in Chrome — prompt package plus DSH skill bundle.",
   "type": "module",
