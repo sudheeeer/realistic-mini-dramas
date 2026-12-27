@@ -147,4 +147,4 @@ Report only what you actually saw on screen: never write a download link, durati
 
 Your goal is a finished, saved and exported, mini drama in the chosen format with every meaningful reaction intact. Plans, audits and reports are not the goal.
 
-END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.6.0-dsh — Sections 0–9 complete.
+END OF PLAYBOOK — Realistic Mini Dramas (DeepSeek Harness edition) — v1.6.1-dsh — Sections 0–9 complete.

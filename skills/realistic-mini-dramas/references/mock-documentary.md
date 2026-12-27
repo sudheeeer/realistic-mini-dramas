@@ -2,7 +2,7 @@
 
 Use with [the playbook](../../../PLAYBOOK.md) and [The Sound Archive](../../../examples/mock-documentary-the-sound-archive.md). Choose this format for an original fictional interview. Keep normal fast dramas on the [fast pacing guide](fast-pacing-and-trim.md). The instructions below adapt directing decisions to short VideoExpress generations. They do not require the viewer to have seen the reference.
 
-> **DeepSeek Harness edition note (v1.6.0-dsh).** A Mock Documentary is **Indian-set by default** too (PLAYBOOK Section 0): Indian interviewee and crew, Indian wardrobes and an Indian location, unless the user explicitly asks otherwise. The voice and accent lines in Section 6 and in *The Sound Archive* follow Indian English. Computer Use gives pictures, not sound — keep the recorded clip ranges around every selected line, mark audio checks `unverified`, and never claim to have heard a pause you could not hear; the user can trim further in the editor.
+> **DeepSeek Harness edition note (v1.6.1-dsh).** A Mock Documentary is **Indian-set by default** too (PLAYBOOK Section 0): Indian interviewee and crew, Indian wardrobes and an Indian location, unless the user explicitly asks otherwise. The voice and accent lines in Section 6 and in *The Sound Archive* follow Indian English. Computer Use gives pictures, not sound — keep the recorded clip ranges around every selected line, mark audio checks `unverified`, and never claim to have heard a pause you could not hear; the user can trim further in the editor.
 
 ## What to borrow from the edit
 

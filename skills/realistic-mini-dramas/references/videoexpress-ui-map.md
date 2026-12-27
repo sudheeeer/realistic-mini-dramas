@@ -4,7 +4,7 @@ Observed live in the signed-in editor at https://app.videoexpress.ai/ on 2026-10
 
 The app steps were checked in a small full run in the live app on 2026-12-18 (a 3D-style test, two shots, in 9:16 and 16:9, from character image to saved projects and exports). Not yet verified live with this playbook: a full-length drama, Realistic and Mock Documentary.
 
-> **DeepSeek Harness edition note (v1.6.0-dsh).** The agent works in **Google Chrome** through Computer Use (`cua_run_code`); the exact verified controls (clicking checkboxes, choosing **Image Type** with Down ×3 + Return, typing into the textarea, re-reading the tree) are in [the DSH Computer Use reference](dsh-computer-use.md). On Chrome: `win.setValue` does not change checkboxes or the select — click and read back; typing the prompt re-ticks **Automatically enhance my image prompt**, so untick it again before **Create Image**; a fresh dialog resets **Image Type** to Human. Every prompt in this playbook and its examples is **Indian-set by default** (PLAYBOOK Section 0) — that styling does not change any control described here. The 2026-12-27 Chrome generation test verified one complete shot through Create Image → Save Image → Create Video → completion → Details → Download; the remaining app steps below rest on upstream's 2026-12-18 run.
+> **DeepSeek Harness edition note (v1.6.1-dsh).** The agent works in **Google Chrome** through Computer Use (`cua_run_code`); the exact verified controls (clicking checkboxes, choosing **Image Type** with Down ×3 + Return, typing into the textarea, re-reading the tree) are in [the DSH Computer Use reference](dsh-computer-use.md). On Chrome: `win.setValue` does not change checkboxes or the select — click and read back; typing the prompt re-ticks **Automatically enhance my image prompt**, so untick it again before **Create Image**; a fresh dialog resets **Image Type** to Human. Every prompt in this playbook and its examples is **Indian-set by default** (PLAYBOOK Section 0) — that styling does not change any control described here. The 2026-12-27 Chrome generation test verified one complete shot through Create Image → Save Image → Create Video → completion → Details → Download; the remaining app steps below rest on upstream's 2026-12-18 run.
 
 ## Top bar and the ≡ menu (seen live on 2026-12-18)
 - At narrower browser widths the top bar shows only **Save**, the orange **Export Video** button and **My Videos**. Wider windows may show more items.
@@ -20,7 +20,7 @@ Menu entries include: **Create Video From Prompt** (Image to Video · Lipsync HD
 
 | Control | Default | Set it to |
 |---|---|---|
-| **Landscape 16:9** / **Vertical 9:16** | Vertical | **Vertical 9:16** by default, **Landscape 16:9** for a requested wide Mock Documentary |
+| **Landscape 16:9** / **Vertical 9:16** | varies | **Vertical 9:16** or **Landscape 16:9**, as chosen at intake (Section 1); ask at intake, never assume |
 | **Image Prompt** (textarea) | keeps last value | select all, delete, type the new prompt |
 | **Video and Audio Prompt** (textarea) | keeps last value | select all, delete, type a new prompt starting with `S## —` |
 | **Multi-Shot** toggle (next to Video and Audio Prompt) | off | leave it alone (off) |

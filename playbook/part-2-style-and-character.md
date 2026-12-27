@@ -22,7 +22,7 @@ Realistic or Mock Documentary uses the realistic Image Type with Creative mode O
 
 **The Indian setting is already in every tag** (standing default, Section 0). Keep the tag's Indian words in every image prompt and every video prompt, and keep the Indian region, skin tone, hair, dress and location details in each Character Bible line and location description. The Indian words are part of the tag, not optional decoration: a tag without them is an incomplete tag.
 
-For a landscape Mock Documentary replace “vertical 9:16” in the tag with “landscape 16:9” throughout. Use the ratio in the production record for every click.
+The chosen ratio applies to every style. When it is **Landscape 16:9**, replace “vertical 9:16” in the chosen tag with “landscape 16:9” in every image prompt, video prompt and example. When it is **Vertical 9:16**, keep “vertical 9:16” as written. Record the chosen ratio in the production record and use it for every click — portraits, shots, canvas and export.
 
 Set **Image Type** FIRST, then tick **Use Creative mode**: ticking it greys out the dropdown. If Creative mode is already ticked, untick it, set Image Type, then tick it again. Image Type resets to **Human** when the dialog reopens, so read the shown value every time.
 
@@ -33,7 +33,7 @@ Set **Image Type** FIRST, then tick **Use Creative mode**: ticking it greys out 
 Do this for each named character, up to 3, using the same style row from Section 3.
 
 1. Open **Create with AI** (right side panel) → click **Create Video From Prompt**.
-2. Click **Vertical 9:16** or the planned **Landscape 16:9**.
+2. Click the ratio chosen at intake: **Vertical 9:16** or **Landscape 16:9**.
 3. Set **Image Type** and **Use Creative mode** per Section 3 (Image Type first).
 4. **Automatically enhance my image prompt** → OFF. **Use Consistent Character** → OFF (the portrait has no reference). **Lipsync HD Video**, **Narration Video** and **Share this in the public gallery** → OFF.
 5. **Image Prompt** (select all existing text, delete it, then type): `[Style tag] Character reference portrait of [upper-body line]. Framed from mid-chest up, legs and feet out of frame. Front-facing, chest-up, neutral expression, plain neutral background, even soft lighting, sharp focus on face.` Use the upper-body line (Section 2), never the full Bible line: a portrait whose line names trousers or boots comes out full-body, and a full-body reference pulls every later shot wide. The upper-body line starts with Indian origin and region, skin tone and Indian clothing, so the portrait is Indian-set (Section 0). Deleting or typing in the prompt can re-tick **Automatically enhance my image prompt**: check it is still OFF.

@@ -19,7 +19,7 @@ The dialog **remembers the previous shot's values and can reset checkboxes**, so
 For each shot:
 
 1. If the dialog is closed: **Create with AI** → **Create Video From Prompt**.
-2. Select the planned ratio (**Vertical 9:16** by default, **Landscape 16:9** for a requested wide Mock Documentary) and read it back. If an original-aspect-ratio **Warning** appears, click **Close** and generate a fresh matching image. Never reuse the mismatched image.
+2. Select the ratio chosen at intake (**Vertical 9:16** or **Landscape 16:9**) and read it back. If an original-aspect-ratio **Warning** appears, click **Close** and generate a fresh matching image. Never reuse the mismatched image.
 3. **Image Type** → per Section 3.
 4. **Use Creative mode** → ON or OFF per Section 3.
 5. **Automatically enhance my image prompt** → **OFF**, so your character text isn't rewritten.
@@ -67,7 +67,7 @@ Omit the speech cues on silent clips and specify no speech. Example direction fo
 
 #### Image prompt = the first frame of the shot
 ```
-[Style tag] [Framing: extreme close-up / close-up / medium / wide / over-the-shoulder], vertical 9:16 composition. [Character Bible line for each visible character, verbatim: the upper-body line for extreme close-up, close-up and over-the-shoulder; the full line for medium, medium-wide and wide][ Close shots only: Framed from mid-chest up, legs and feet out of frame.], [exact pose at the instant the action begins, already mid-motion], [screen position: left/right/center], [eyeline]. [Indian location with regional detail], [time of day], [lighting: direction + color]. [Key props and how many — Indian everyday objects]. Dynamic composition, subject fills the frame.
+[Style tag] [Framing: extreme close-up / close-up / medium / wide / over-the-shoulder], [ratio chosen at intake: vertical 9:16 or landscape 16:9] composition. [Character Bible line for each visible character, verbatim: the upper-body line for extreme close-up, close-up and over-the-shoulder; the full line for medium, medium-wide and wide][ Close shots only: Framed from mid-chest up, legs and feet out of frame.], [exact pose at the instant the action begins, already mid-motion], [screen position: left/right/center], [eyeline]. [Indian location with regional detail], [time of day], [lighting: direction + color]. [Key props and how many — Indian everyday objects]. Dynamic composition, subject fills the frame.
 ```
 
 The template's three carriers of the Indian setting are the Style tag (which already includes Indian words, Section 3), the Character Bible lines (Indian origin, region, skin tone, hair, Indian dress) and the location (Indian region, architecture, props and light). Keep all three in every prompt; a prompt missing them is an incomplete prompt.
