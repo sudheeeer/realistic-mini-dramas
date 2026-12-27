@@ -28,6 +28,8 @@ No code in the bundle talks to VideoExpress; `index.js` only registers the skill
 
 **Verify:** open the Plugins settings — the bundle should appear as **Realistic mini dramas** with the vertical-video icon and this description: "Produce a fast vertical mini drama or mock documentary in VideoExpress through Computer Use in your signed-in browser: script, storyboard, characters, shots, trim and export." In a new session ask "what does the realistic-mini-dramas skill do?" or simply start with the prompt from `SYSTEM_PROMPT.md`.
 
+On the author's Mac this exact install was run through `plugin_manager install_bundle` on 2026-12-27: it returned `application: "applied"` and the `realistic-mini-dramas` skill appeared in the catalog immediately, without a restart.
+
 **If the bundle does not appear after installation:** check the plugin row in Plugins (enable it if disabled), then start a new chat or restart DeepSeek Harness. If a row reports an error, the plugin's detail page shows the message.
 
 To uninstall: Plugins → the bundle → remove (this only removes the registered skill; your files and productions stay).
